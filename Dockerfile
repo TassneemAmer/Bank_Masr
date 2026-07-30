@@ -29,3 +29,5 @@ EXPOSE 5000
 
 # Run the Flask app
 CMD ["python", "app/app.py"]
+
+RUN pip check
