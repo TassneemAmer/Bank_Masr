@@ -10,7 +10,6 @@ pool:
 
 variables:
   imageName: bank-masr-app
-  containerName: bank-masr-app
 
 steps:
 - checkout: self
@@ -25,17 +24,5 @@ steps:
   displayName: Check Docker
 
 - script: |
-    docker build -t $(imageName):$(Build.BuildId) .
+    docker build -t $(imageName):latest .
   displayName: Build Docker image
-
-- script: |
-    docker stop $(containerName) || true
-    docker rm $(containerName) || true
-  displayName: Stop old container
-
-- script: |
-    docker run -d \
-      --name $(containerName) \
-      -p 5000:5000 \
-      $(imageName):$(Build.BuildId)
-  displayName: Run new container
