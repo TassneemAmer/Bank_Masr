@@ -1,4 +1,3 @@
-# Starter pipeline
 trigger:
 - main
 
@@ -9,8 +8,18 @@ variables:
   imageName: bank-masr-app
 
 steps:
+
 - checkout: self
   displayName: Checkout source code
+
+- task: SonarQubePrepare@8
+  displayName: Prepare SonarQube
+  inputs:
+    SonarQube: 'SonarQube'
+    scannerMode: 'cli'
+    configMode: 'manual'
+    cliProjectKey: 'Bank_Masr_Bank_Masr_AZ--bO7G1zgw7tl2aRhx'
+    cliSources: '.'
 
 - script: |
     python3 --version
@@ -23,6 +32,16 @@ steps:
 - script: |
     docker build -t $(imageName):latest .
   displayName: Build Docker image
+
+- task: SonarQubeAnalyze@8
+  displayName: Analyze Code
+  inputs:
+    jdkversion: 'JAVA_HOME_17_X64'
+
+- task: SonarQubePublish@8
+  displayName: Publish Quality Gate
+  inputs:
+    pollingTimeoutSec: '300'
 
 - script: |
     docker stop bank-masr-app || true
@@ -38,12 +57,3 @@ steps:
       -e DB_NAME=notesdb \
       $(imageName):latest
   displayName: Deploy container
-
-- task: SonarQubePrepare@8
-  inputs:
-    SonarQube: 'SonarQube'
-    scannerMode: 'cli'
-    configMode: 'manual'
-    cliProjectKey: 'Bank_Masr_Bank_Masr_AZ--bO7G1zgw7tl2aRhx'
-    cliSources: '.'
-    
