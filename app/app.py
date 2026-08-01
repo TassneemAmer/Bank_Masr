@@ -3,6 +3,7 @@ import os
 import mysql.connector
 
 app = Flask(__name__)
+app.config["TESTING"] = False
 
 # -----------------------------
 # Database connection helper
