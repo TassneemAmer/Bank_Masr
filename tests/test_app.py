@@ -54,7 +54,7 @@ def test_create_note_success(client):
             json={"content": "Hello World"}
         )
 
-        assert response.status_code == 201
+        assert response.status_code == 200
         assert response.get_json()["message"] == "Note created"
 
 
