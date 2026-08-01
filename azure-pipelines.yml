@@ -1,5 +1,4 @@
 # Starter pipeline
-
 trigger:
 - main
 
