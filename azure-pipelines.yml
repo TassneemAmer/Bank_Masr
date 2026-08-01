@@ -26,3 +26,18 @@ steps:
 - script: |
     docker build -t $(imageName):latest .
   displayName: Build Docker image
+
+- script: |
+    docker stop bank-masr-app || true
+    docker rm bank-masr-app || true
+
+    docker run -d \
+      --name bank-masr-app \
+      --network bank-network \
+      -p 5000:5000 \
+      -e DB_HOST=mysql \
+      -e DB_USER=root \
+      -e DB_PASSWORD=yourpassword \
+      -e DB_NAME=notesdb \
+      $(imageName):latest
+  displayName: Deploy container
