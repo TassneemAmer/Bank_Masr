@@ -30,6 +30,18 @@ steps:
   displayName: Check Docker
 
 - script: |
+    python3 -m venv venv
+    . venv/bin/activate
+    python -m pip install --upgrade pip
+    pip install -r requirements.txt
+  displayName: Install Python Dependencies
+
+- script: |
+    . venv/bin/activate
+    pytest --cov=app --cov-report=xml
+  displayName: Run Pytest and Generate Coverage
+
+- script: |
     docker build -t $(imageName):latest .
   displayName: Build Docker image
 
