@@ -18,10 +18,9 @@ def client():
 
 
 def test_healthz_success(client):
-    with patch("app.get_db_connection") as mock_conn:
+    fake_connection = MagicMock()
 
-        fake_conn = MagicMock()
-        mock_conn.return_value = fake_conn
+    with patch("app.get_db_connection", return_value=fake_connection):
 
         response = client.get("/healthz")
 
@@ -41,7 +40,6 @@ def test_healthz_failure(client):
 
 
 def test_create_note_success(client):
-
     fake_connection = MagicMock()
     fake_cursor = MagicMock()
 
@@ -54,22 +52,28 @@ def test_create_note_success(client):
             json={"content": "Hello World"}
         )
 
-        assert response.status_code == 200
+        assert response.status_code == 201
         assert response.get_json()["message"] == "Note created"
+
+        fake_cursor.execute.assert_called_once_with(
+            "INSERT INTO notes (content) VALUES (%s)",
+            ("Hello World",)
+        )
+
+        fake_connection.commit.assert_called_once()
 
 
 def test_create_note_empty(client):
-
     response = client.post(
         "/notes",
         json={"content": ""}
     )
 
     assert response.status_code == 400
+    assert response.get_json()["error"] == "Note content cannot be empty"
 
 
 def test_list_notes(client):
-
     fake_connection = MagicMock()
     fake_cursor = MagicMock()
 
@@ -92,4 +96,5 @@ def test_list_notes(client):
         data = response.get_json()
 
         assert len(data) == 1
+        assert data[0]["id"] == 1
         assert data[0]["content"] == "Test Note"
