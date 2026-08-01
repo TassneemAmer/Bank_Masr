@@ -1,7 +1,5 @@
 # Starter pipeline
-# Start with a minimal pipeline that you can customize to build and deploy your code.
-# Add steps that build, run tests, deploy, and more:
-# https://aka.ms/yaml
+
 trigger:
 - main
 
@@ -41,3 +39,12 @@ steps:
       -e DB_NAME=notesdb \
       $(imageName):latest
   displayName: Deploy container
+
+- task: SonarQubePrepare@8
+  inputs:
+    SonarQube: 'SonarQube'
+    scannerMode: 'cli'
+    configMode: 'manual'
+    cliProjectKey: 'Bank_Masr_Bank_Masr_AZ--bO7G1zgw7tl2aRhx'
+    cliSources: '.'
+    
