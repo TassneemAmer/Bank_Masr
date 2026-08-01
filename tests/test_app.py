@@ -87,7 +87,7 @@ def test_list_notes(client):
 
         response = client.get("/notes")
 
-        assert response.status_code == 201
+        assert response.status_code == 200
 
         data = response.get_json()
 
