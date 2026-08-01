@@ -17,9 +17,7 @@ steps:
   inputs:
     SonarQube: 'SonarQube'
     scannerMode: 'cli'
-    configMode: 'manual'
-    cliProjectKey: 'Bank_Masr_Bank_Masr_AZ--bO7G1zgw7tl2aRhx'
-    cliSources: '.'
+    configMode: 'file'
 
 - script: |
     python3 --version
