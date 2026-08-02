@@ -98,3 +98,9 @@ def test_list_notes(client):
         assert len(data) == 1
         assert data[0]["id"] == 1
         assert data[0]["content"] == "Test Note"
+
+def test_secret(client):
+    response = client.get("/secret")
+
+    assert response.status_code == 200
+    assert response.data == b"secret page"
