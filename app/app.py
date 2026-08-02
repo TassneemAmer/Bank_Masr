@@ -100,6 +100,14 @@ def index():
     notes=notes,
     deployment_message="🔥 AUTO CI/CD DEPLOYMENT SUCCESSFUL 🔥"
 )
+
+# -----------------------------
+# Temporary endpoint for SonarQube coverage testing
+# -----------------------------
+@app.route("/secret")
+def secret():
+    return "secret page"
+
 # -----------------------------
 # App entry point
 # -----------------------------
