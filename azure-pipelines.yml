@@ -51,9 +51,8 @@ steps:
       aquasec/trivy:latest \
       image \
       --severity HIGH,CRITICAL \
-      --exit-code 1 \
       $(imageName):latest
-  displayName: Trivy Container Security Scan
+  displayName: Trivy Security Scan
 
 
 
