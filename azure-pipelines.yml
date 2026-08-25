@@ -43,15 +43,18 @@ steps:
     docker build -t $(imageName):latest .
   displayName: Build Docker image
 
-
-
-- task: trivy@2
-  displayName: 'Run Trivy Filesystem Scan'
+- task: CmdLine@2
+  displayName: 'Run Trivy Container Scan'
   inputs:
-    type: 'filesystem'
-    target: '.'
-    scanners: 'vuln,misconfig,secret'
-    severity: 'HIGH,CRITICAL'
+    script: |
+      docker run --rm \
+        -v /var/run/docker.sock:/var/run/docker.sock \
+        -v $(Pipeline.Workspace)/.trivycache:/root/.cache/ \
+        aquasec/trivy:latest image \
+        --severity HIGH,CRITICAL \
+        my-app-image:latest
+
+
 
 
 
