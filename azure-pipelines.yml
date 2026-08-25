@@ -45,14 +45,13 @@ steps:
 
 
 
-- script: |
-    docker run --rm \
-      -v /var/run/docker.sock:/var/run/docker.sock \
-      aquasec/trivy:latest \
-      image \
-      --severity HIGH,CRITICAL \
-      $(imageName):latest
-  displayName: Trivy Security Scan
+- task: trivy@2
+  displayName: 'Run Trivy Filesystem Scan'
+  inputs:
+    type: 'filesystem'
+    target: '.'
+    scanners: 'vuln,misconfig,secret'
+    severity: 'HIGH,CRITICAL'
 
 
 
