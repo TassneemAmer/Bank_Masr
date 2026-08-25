@@ -1,5 +1,7 @@
 .env
-.venv
+.env.*
+.venv/
+venv/
 __pycache__/
 .pytest_cache/
 coverage.xml
@@ -15,6 +17,10 @@ crash.log
 
 # Terraform plans
 *.tfplan
+
+# Secrets / keys
+*.pem
+*.key
 
 # IDE
 .vscode/
